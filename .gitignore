@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# --- Secrets (python-dotenv est installé) ---
+.env
+
+# --- Fichiers générés par le projet (recréés avec les commandes du README) ---
+# base vectorielle et images extraites du PDF : uv run python -m app.ingestion
+chroma_db/
+data/figures/
+# registre des garanties : uv run python -m app.creer_registre
+data/garanties.db
+
+# --- Manuel Epson (document Epson, téléchargeable sur leur site) ---
+data/manuels/*.pdf
+
+# --- Éditeurs et système ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
