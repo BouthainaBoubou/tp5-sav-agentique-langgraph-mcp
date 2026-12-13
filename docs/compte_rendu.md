@@ -61,7 +61,7 @@ flowchart TD
 | Schéma de l'énoncé | Notre projet |
 |---|---|
 | Agent orchestrateur | nœud `orchestrateur` dans `app/orchestrateur.py` |
-| Agent dépanneur | `agent_documentaire` (nom de l'énoncé écrit) |
+| Agent dépanneur | `agent_documentaire` (nom utilisé dans le texte de l'énoncé) |
 | Agent vérificateur de garantie | `agent_garantie` |
 | LLM + ToolNode sous chaque agent | boucle interne créée par `create_agent` de LangChain : le LLM décide d'appeler un outil, le ToolNode l'exécute |
 | Serveur MCP, Streamable HTTP | `app/serveur_mcp.py`, adresse `http://127.0.0.1:8000/mcp` |
@@ -123,7 +123,7 @@ Nous avons utilisé un **vrai manuel** : le guide d'utilisation officiel de l'**
 
 ### 4.2 La photo du client
 
-`data/images/img_px200_01.jpg` est un gros plan réel du panneau de commande de l'Epson L3250 : bouton marche, voyants et boutons Wi-Fi, boutons de copie, bouton stop, voyants encre et papier.
+`data/images/img_px200_01.jpg` est un gros plan réel du panneau de commande de l'Epson L3250, recadré à partir d'une miniature de vidéo YouTube publique : bouton marche, voyants et boutons Wi-Fi, boutons de copie, bouton stop, voyants encre et papier.
 
 ![Photo img_px200_01](../data/images/img_px200_01.jpg)
 
@@ -232,7 +232,7 @@ Le `routeur` renvoie `END` dès qu'une réponse finale existe, et sinon l'agent 
 
 | Test | Ce qu'il vérifie | Résultat |
 |---|---|---|
-| `tests/test_llm.py` | chat, embeddings et appel d'outil avec Ollama | ✅ |
+| `tests/test_llm.py` | connexion à Ollama : chat et embeddings | ✅ (l'appel d'outil est prouvé par les tests garantie et final) |
 | `tests/verifier_base.py` | contenu de ChromaDB | ✅ 326 textes + 48 images |
 | `tests/test_rag.py` | agent RAG seul | ✅ réponse avec ses sources |
 | `tests/test_mcp.py` | serveur MCP : liste des outils + appel | ✅ `['rag_multimodal']` |
