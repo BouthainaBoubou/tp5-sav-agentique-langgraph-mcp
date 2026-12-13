@@ -6,25 +6,7 @@ le **dépannage** d'une imprimante (question + photo facultative) et la **vérif
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    START([START : question + photo]) --> ORCH[Orchestrateur LangGraph]
-    ORCH -->|catégorie documentation| DOC[agent_documentaire]
-    ORCH -->|catégorie garantie| GAR[agent_garantie]
-    DOC -->|réponse| ORCH
-    GAR -->|réponse| ORCH
-    ORCH -->|réponse finale| FIN([END])
-
-    DOC -.->|client MCP, Streamable HTTP| MCP[Serveur MCP : outil rag_multimodal]
-    MCP --> RAG[Agent RAG multimodal]
-    RAG -->|passages + figures| CHROMA[(ChromaDB)]
-
-    GAR -.->|outil local| CG[consulter_garantie]
-    CG --> DB[(garanties.db en lecture seule)]
-
-    PDF[Manuel PDF Epson L3250] --> ING[Ingestion]
-    ING -->|texte + descriptions d'images, embeddings bge-m3| CHROMA
-```
+![Architecture du SAV agentique](docs/captures/architecture.png)
 
 | Composant | Rôle |
 |---|---|
